@@ -1,26 +1,24 @@
 #include "../Array_Complex_Header.h"
 #include <algorithm>
 #include <cmath>
+#include <numeric>
 
-void Main::Array::print() {
+void Main::My_Array::print() {
     if (len == 0)
-        throw std::runtime_error("cant find summ cz array is empty");
-    for (size_t i = 0; i < len; i++) {
-        std::cout<<arr.get()[i]<<std::endl;
-    }
-}
-
-Main::My_Complex Main::Array::summ () {
-    if (len == 0)
-        throw std::runtime_error("cant find summ cz array is empty");
-    My_Complex sum{0,0};
-    std::for_each(arr.get(), arr.get()+len, [& sum](My_Complex el) {
-        sum+=el;
+        throw std::runtime_error("cant find print cz array is empty");
+    std::for_each(arr.get(), arr.get()+len, [](My_Complex el) {
+        std::cout << el << std::endl;
     });
-    return sum;
 }
 
-Main::My_Complex Main::Array::maxabs() {
+Main::My_Complex Main::My_Array::summ () const {
+    if (len == 0)
+        throw std::runtime_error("cant find summ cz array is empty");
+    My_Complex start{0,0};
+    return std::accumulate(arr.get(), arr.get()+len, start);
+}
+
+Main::My_Complex Main::My_Array::maxabs() const {
     if (len == 0)
         throw std::runtime_error("cant find maxabs cz array is empty");
     My_Complex res{0,0};
@@ -35,7 +33,7 @@ Main::My_Complex Main::Array::maxabs() {
     return res;
 }
 
-bool Main::Array::func () {
+bool Main::My_Array::func () const {
     if (len == 0)
         throw std::runtime_error("cant find logical func cz array is empty");
     double res[len];
@@ -53,14 +51,14 @@ bool Main::Array::func () {
     return false;
     }
 
-Main::Array::Array(std::initializer_list<My_Complex> src) {
+Main::My_Array::My_Array(std::initializer_list<My_Complex> src) {
     len =src.size();
     My_Complex* array = new My_Complex[len];
     arr.reset(array);
     std::copy(src.begin(), src.end(), arr.get());
 }
 
-Main::Array::Array(const Array& src) {
+Main::My_Array::My_Array(const My_Array& src) {
     len =src.len;
     My_Complex* array = new My_Complex[len];
     arr.reset(array);
