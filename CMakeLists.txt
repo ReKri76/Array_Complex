@@ -5,6 +5,4 @@ set(CMAKE_CXX_STANDARD 14)
 
 add_executable(runnable
         main.cpp
-        classes/Myarray.cpp
-        classes/My_Complex.cpp
 )
