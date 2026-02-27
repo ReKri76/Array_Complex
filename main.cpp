@@ -18,7 +18,8 @@ int main()
 //-----------------------------------------------
         Main::My_Array<Main::My_Complex> data2;
         data2=data;
-        std::cout<<data2+data<<std::endl;
+        std::cout<<data2[1]<<std::endl;
+        //std::cout<<data2+data<<std::endl;
         Main::My_Complex tmp = data.summ();
         std::cout<<"summ: " <<tmp<< std::endl;
         tmp=data.maxabs();

@@ -34,6 +34,7 @@ namespace Main {
             double getImage() const{return imag;};
             void setReal(double re){real=re;};
             void setImage(double im){imag=im;};
+
             bool isAdjacent(const My_Complex&) const;
             double abs() const;
     };
@@ -48,26 +49,23 @@ namespace Main {
         { }
         My_Array<T>(std::initializer_list<T>);
         My_Array<T>(const My_Array&);
+        ~My_Array<T>() = default;
 
         friend std::ostream& operator <<(std::ostream& os, const My_Array& src)
         {
             src.print();
             return os << std::endl;
         };
-
-        My_Array& operator + (My_Array&) const;
+        My_Array& operator + (const My_Array&) const;
         My_Array& operator = (const My_Array&);
+        My_Array& operator += (const My_Array&);
+        T& operator[] (size_t pos) const{return arr.get()[pos];}
 
-        void setLen(size_t lent){len=lent;}
-        size_t getLen(size_t&){return len;}
-        void setArr(std::unique_ptr<T[]> src){arr=src;}
-        std::unique_ptr<T[]> makeUnique(std::initializer_list<T>){return arr;}
+        size_t getLen() const {return len;}
         void print() const;
         T summ () const;
         My_Complex maxabs() const;
         bool func () const;
-        ~My_Array()
-        { }
     };
     #include "classes/iml.tpp"
 }

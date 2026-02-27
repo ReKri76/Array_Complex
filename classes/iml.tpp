@@ -1,21 +1,12 @@
 //===== ====================================================================
 //My_Complex
 //=========================================================================
-double My_Complex::abs() const
-{
-    return std::sqrt(imag*imag + real*real);
-}
-
 double My_Complex::operator * (const My_Complex& src) const
 {
     double result=imag*src.imag+real*src.real;
     return result;
 }
 
-bool My_Complex::isAdjacent(const My_Complex & src) const
-{
-    return (real==src.real && imag==-src.imag);
-}
 My_Complex My_Complex::operator + (const My_Complex& src) const
 {
     My_Complex res = My_Complex{real + src.real, imag + src.imag};
@@ -35,9 +26,64 @@ My_Complex& My_Complex::operator+=(const My_Complex& src)
     return *this;
 }
 
+double My_Complex::abs() const
+{
+    return std::sqrt(imag*imag + real*real);
+}
+
+
+
+bool My_Complex::isAdjacent(const My_Complex & src) const
+{
+    return (real==src.real && imag==-src.imag);
+}
+
 //=========================================================================
 //My_array
 //=========================================================================
+template <class T>
+My_Array<T>::My_Array(std::initializer_list<T> src)
+{
+    len =src.size();
+    T* array = new T[len];
+    arr.reset(array);
+    std::copy(src.begin(), src.end(), arr.get());
+}
+
+template <class T>
+My_Array<T>::My_Array(const My_Array& src)
+{
+    len =src.len;
+    T* array = new T[len];
+    arr.reset(array);
+    std::copy(src.arr.get(), src.arr.get()+len, arr.get());
+}
+
+template<class T>
+My_Array<T> &My_Array<T>::operator=(const My_Array & src)
+{
+    {
+        len =src.len;
+        T* array = new T[len];
+        arr.reset(array);
+        std::copy(src.arr.get(), src.arr.get()+len, arr.get());
+        return *this;
+    }
+}
+
+template<class T>
+My_Array<T> &My_Array<T>::operator+(const My_Array& src) const
+{
+    size_t lent = src.len+this->len;
+    My_Array<T>* array = new My_Array<T>();
+    return *this;
+}
+
+template<class T>
+My_Array<T> &My_Array<T>::operator+=(const My_Array & src)
+{
+
+}
 
 template <class T>
 void My_Array<T>::print() const
@@ -95,41 +141,3 @@ bool My_Array<T>::func() const
     return false;
 }
 
-template <class T>
-My_Array<T>::My_Array(std::initializer_list<T> src)
-{
-    len =src.size();
-    T* array = new T[len];
-    arr.reset(array);
-    std::copy(src.begin(), src.end(), arr.get());
-}
-
-template <class T>
-My_Array<T>::My_Array(const My_Array& src)
-{
-    len =src.len;
-    T* array = new T[len];
-    arr.reset(array);
-    std::copy(src.arr.get(), src.arr.get()+len, arr.get());
-}
-
-template<class T>
-My_Array<T> &My_Array<T>::operator=(const My_Array & src) {
-    {
-        len =src.len;
-        T* array = new T[len];
-        arr.reset(array);
-        std::copy(src.arr.get(), src.arr.get()+len, arr.get());
-        return *this;
-    }
-}
-
-template<class T>
-My_Array<T> &My_Array<T>::operator+(My_Array& src) const {
-    size_t size = len+src.len;
-    std::unique_ptr<T> res(new T[size]);
-    std::copy(arr.get(), arr.get()+len, res.get());
-    std::copy(src.arr.get(), src.arr.get()+src.len, res.get());
-
-    return *this;
-}
