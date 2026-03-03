@@ -5,5 +5,6 @@ set(CMAKE_CXX_STANDARD 14)
 
 add_executable(runnable
         main.cpp
-        classes/Array_Complex_Header.h
+        Array_Complex_Header.h
+        main.cpp
 )
