@@ -6,8 +6,10 @@
 #include <cmath>
 #include <numeric>
 
-namespace Main {
-    class My_Complex {
+namespace Main
+{
+    class My_Complex
+    {
     protected:
         double real;
         double imag;
@@ -42,7 +44,8 @@ namespace Main {
     };
 
     template <class T>
-    class My_Array {
+    class My_Array
+    {
     protected:
         std::unique_ptr<T[]> arr;
         size_t len{};
