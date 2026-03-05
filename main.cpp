@@ -5,11 +5,11 @@ int main()
     try
     {
 
-        const Main::My_Array<Main::My_Complex>& data1
+        const Main::My_Array<Main::My_Complex<int>& data1
         {
             {1, 2}, {3, 4},
         };
-        const Main::My_Array<Main::My_Complex>& data2
+        const Main::My_Array<Main::My_Complex<int>& data2
         {
                 {1, -2}, {-4, 4}
         };

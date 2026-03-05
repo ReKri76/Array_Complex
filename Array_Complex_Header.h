@@ -4,17 +4,19 @@
 #include <memory>
 #include <iostream>
 #include <cmath>
+#include <complex>
 #include <numeric>
 
 namespace Main
 {
+    template <class T>
     class My_Complex
     {
     protected:
-        double real;
-        double imag;
+        T real;
+        T imag;
     public:
-        My_Complex(double re, double im) : real(re), imag(im)
+        My_Complex(T re, T im) : real(re), imag(im)
         { }
         My_Complex() : real(0), imag(0)
         { }
@@ -47,7 +49,7 @@ namespace Main
     class My_Array
     {
     protected:
-        std::unique_ptr<T[]> arr;
+        std::unique_ptr<My_Complex<T>[]> arr;
         size_t len{};
     public:
         My_Array() : arr(nullptr), len(0)
@@ -63,50 +65,55 @@ namespace Main
         };
         My_Array operator+(const My_Array&) const;
         My_Array& operator=(const My_Array&);
-        T& operator[](size_t pos) { return arr.get()[pos]; }
-        const T& operator[](size_t pos) const { return arr.get()[pos]; }
+        My_Complex<T>& operator[](size_t pos) { return arr.get()[pos]; }
+        const My_Complex<T>& operator[](size_t pos) const { return arr.get()[pos]; }
 
         size_t getLen() const { return len; }
         void print() const;
-        T summ() const;
-        My_Complex maxabs() const;
+        My_Complex<T> summ() const;
+        My_Complex<T> maxabs() const;
         bool func() const;
     };
 
     // =========================================================================
     // My_Complex
     // =========================================================================
-
-    double My_Complex::operator*(const My_Complex& src) const
+    template <class T>
+    double My_Complex<T>::operator*(const My_Complex& src) const
     {
         double result = imag * src.imag + real * src.real;
         return result;
     }
 
-    My_Complex My_Complex::operator+(const My_Complex& src) const
+    template <class T>
+    My_Complex<T> My_Complex<T>::operator+(const My_Complex& src) const
     {
         return My_Complex{ real + src.real, imag + src.imag };
     }
 
-    My_Complex& My_Complex::operator=(const My_Complex& src)
+    template <class T>
+    My_Complex<T>& My_Complex<T>::operator=(const My_Complex& src)
     {
         real = src.real;
         imag = src.imag;
         return *this;
     }
 
-    My_Complex& My_Complex::operator+=(const My_Complex& src)
+    template <class T>
+    My_Complex<T>& My_Complex<T>::operator+=(const My_Complex& src)
     {
         *this = *this + src;
         return *this;
     }
 
-    double My_Complex::abs() const
+    template <class T>
+    double My_Complex<T>::abs() const
     {
         return std::sqrt(imag * imag + real * real);
     }
 
-    bool My_Complex::isAdjacent(const My_Complex& src) const
+    template <class T>
+    bool My_Complex<T>::isAdjacent(const My_Complex& src) const
     {
         return (real == src.real && imag == -src.imag);
     }
@@ -124,7 +131,7 @@ namespace Main
     }
 
     template <class T>
-    My_Array<T>::My_Array(const My_Array<T>& src)
+    My_Array<T>::My_Array(const My_Array& src)
     {
         len = src.len;
         arr = std::make_unique<T[]>(len);
@@ -132,7 +139,7 @@ namespace Main
     }
 
     template <class T>
-    My_Array<T>& My_Array<T>::operator=(const My_Array<T>& src)
+    My_Array<T>& My_Array<T>::operator=(const My_Array& src)
     {
         if (this == &src)
             return *this;
@@ -165,8 +172,8 @@ namespace Main
             });
     }
 
-    template <class T>
-    T My_Array<T>::summ() const
+    template <>
+    My_Complex<T> My_Array<T>::summ() const
     {
         if (len == 0)
             throw std::runtime_error("cant find summ cz array is empty");
@@ -175,15 +182,15 @@ namespace Main
         return std::accumulate(arr.get(), arr.get() + len, start);
     }
 
-    template <>
-    My_Complex My_Array<My_Complex>::maxabs() const
+    template <class T>
+    My_Complex<T> My_Array::maxabs() const
     {
         if (len == 0)
             throw std::runtime_error("cant find maxabs cz array is empty");
 
-        My_Complex res{0, 0};
+        My_Complex<T1> res{0, 0};
         double max = 0;
-        std::for_each(arr.get(), arr.get() + len, [&res, &max](const My_Complex& el)
+        std::for_each(arr.get(), arr.get() + len, [&res, &max](const My_Complex<T1>& el)
             {
                 double absolute = el.abs();
                 if (absolute > max)
